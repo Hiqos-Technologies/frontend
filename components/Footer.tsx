@@ -27,6 +27,7 @@ export default function Footer() {
     company: [
       { name: "About Us", href: "/about" },
       { name: "Services", href: "/services" },
+      { name: "Bids & Tenders", href: "/bids" },
       { name: "Contact", href: "/contact" },
     ],
   };
@@ -105,6 +106,23 @@ export default function Footer() {
                 sales@hiqos.net
               </a>
             </p>
+          </div>
+          <div className="mt-5">
+            <h2 className="font-bold text-lg font-dm-sans">Find Us</h2>
+            <p className="font-dm-sans mb-3">
+              HIQOS Ltd. HQ - Ikeja, Lagos, Nigeria
+            </p>
+            <iframe
+              src="https://www.google.com/maps?q=41%20Akin%20Osiyemi%20Street%2C%20Allen%20Avenue%2C%20Ikeja%2C%20Lagos%2C%20Nigeria&output=embed"
+              width="100%"
+              height="280"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="HIQOS Ltd. HQ location - Ikeja, Lagos"
+              className="rounded-lg border border-white/20"
+            />
           </div>
         </div>
         <div className="">

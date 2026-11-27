@@ -6,6 +6,7 @@ import Image from "next/image";
 import Info from "@/components/info";
 import Link from "next/link";
 import Marquee from "@/components/Marquee";
+import OngoingBids from "@/components/OngoingBids";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import WhoWeAre from "@/components/WhoWeAre";
 import gsap from "gsap";
@@ -17,7 +18,6 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const videoContainerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const marqueeRef = useRef<HTMLDivElement>(null);
 
   const slides = [
@@ -215,6 +215,7 @@ export default function Home() {
           ))}
         </div>
       </div>
+      <OngoingBids />
       <WhoWeAre />
       <Info />
     
