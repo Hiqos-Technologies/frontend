@@ -1,11 +1,15 @@
 export interface Bid {
   /** URL-friendly identifier used for the detail page route: /bids/[slug] */
   slug: string;
+  /** Official RFP reference shown on the detail page and the submission form */
+  rfpReference: string;
   title: string;
   /** Short text shown on the home page card and bids listing */
   briefDescription: string;
   /** Full text shown on the bid detail page */
   fullDescription: string;
+  /** Optional extra details shown only on the bid detail page (/bids/[slug]) */
+  otherInfo?: string;
   category: string;
   /** ISO date string (YYYY-MM-DD) */
   deadline: string;
@@ -23,56 +27,20 @@ export interface Bid {
  */
 export const bids: Bid[] = [
   {
-    slug: "cctv-surveillance-system-installation",
-    title: "CCTV Surveillance System Installation",
+    slug: "pinnock-beach-estate-cctv-surveillance-phase-1-2",
+    rfpReference: "PBE/HIQOS/CCTV/RFP/2026/01",
+    title:
+      "Pinnock Beach Estate – Estate-wide IP CCTV Surveillance System (Phase 1 & 2)",
     briefDescription:
-      "Supply, installation and configuration of a modern IP surveillance system for a corporate facility in Lagos.",
+      "Supply, installation, testing and commissioning of an estate-wide IP CCTV surveillance system, surveillance control room and access control integration for Pinnock Beach Estate, Lekki, Lagos.",
     fullDescription:
-      "HIQOS Ltd. invites qualified vendors to bid for the supply, installation, testing and commissioning of a modern IP-based CCTV surveillance system for a corporate facility in Lagos.\n\nScope of work:\n- Site survey and system design\n- Supply of IP cameras, NVRs and mounting accessories\n- Installation, configuration and commissioning\n- End-user training and 12-month post-installation support\n\nSubmission:\nComplete the bid form on the Bids page before the stated deadline. Shortlisted vendors will be contacted for a technical evaluation.",
+      "HIQOS Technologies, the Consultant on behalf of Pinnock Beach Estate (Lekki Peninsula II, Lagos), invites qualified contractors to submit technical and financial proposals for the supply, installation, testing, commissioning, training and support of an estate-wide IP CCTV surveillance system for Phases 1 & 2 of the Estate (RFP PBE/HIQOS/CCTV/RFP/2026/01).\n\nScope of work:\n- 140 surveillance cameras at 82 camera locations (including 4 anti-corrosion PTZ cameras) covering the perimeter, internal roads and junctions, gates, school frontage and recreation areas\n- Speed tracking system: radar speed tracking cameras with ANPR and LED speed display boards\n- 4 driver face-recognition cameras at the vehicle gates\n- Central surveillance control room with field network and fibre backbone\n- Civil works, power and earthing\n- Integration of the gate access control systems into the control room\n\nBid structure:\nTwo envelopes – a Technical Proposal and a Financial Proposal.\n\nSubmission:\nProposals must be prepared and submitted in line with the format, requirements and timetable set out in the RFP document before the stated deadline. Attendance at the pre-bid briefing and site visit is mandatory. Shortlisted bidders will be contacted for technical evaluation.",
+    otherInfo:   "There shall be a Pre-Bid meeting on Monday, 7th December, 2026 at 10:00 am (WAT) at the Estate Office, Pinnock Beach Estate, Jakande, Lekki, Lagos State. Attendance is mandatory for all prospective bidders.",
     category: "Security Systems",
-    deadline: "2027-01-15",
-    postedDate: "2026-11-20",
-    pdfUrl: "/bids/cctv-surveillance-system-installation.pdf",
+    deadline: "2026-12-11",
+    postedDate: "2026-12-01",
+    pdfUrl: "/bids/Pinnock-Beach-Estate-Phase-1&2-RFP-CCTV-Surveillance.pdf",
     open: true,
-  },
-  {
-    slug: "network-infrastructure-upgrade",
-    title: "Network Infrastructure Upgrade",
-    briefDescription:
-      "Design and deployment of a structured cabling and core network upgrade for a multi-campus environment.",
-    fullDescription:
-      "HIQOS Ltd. invites bids for the design and deployment of a structured cabling and core network infrastructure upgrade across a multi-campus environment.\n\nScope of work:\n- Network audit and redesign proposal\n- Structured cabling (Cat6A and fiber backbone)\n- Supply and configuration of core and distribution switches\n- Redundancy, monitoring and documentation\n\nSubmission:\nComplete the bid form on the Bids page before the stated deadline. All bids are treated as confidential.",
-    category: "Networking",
-    deadline: "2027-02-10",
-    postedDate: "2026-11-24",
-    pdfUrl: "/bids/network-infrastructure-upgrade.pdf",
-    open: true,
-  },
-  {
-    slug: "solar-power-system-deployment",
-    title: "Solar Power System Deployment",
-    briefDescription:
-      "Supply and deployment of a hybrid solar power system with battery storage for a 24/7 operations facility.",
-    fullDescription:
-      "HIQOS Ltd. invites bids for the supply and deployment of a hybrid solar power system with battery storage to support a 24/7 operations facility.\n\nScope of work:\n- Load audit and energy requirement analysis\n- Supply of panels, inverters and lithium battery storage\n- Installation, earthing and surge protection\n- Performance monitoring setup and handover documentation\n\nSubmission:\nComplete the bid form on the Bids page before the stated deadline.",
-    category: "Power Solutions",
-    deadline: "2027-01-31",
-    postedDate: "2026-11-26",
-    pdfUrl: "/bids/solar-power-system-deployment.pdf",
-    open: true,
-  },
-  {
-    slug: "control-room-fit-out-phase-ii",
-    title: "Control Room Fit-Out - Phase II",
-    briefDescription:
-      "Fit-out of a phase II control room including consoles, video walls and environmental systems.",
-    fullDescription:
-      "This phase II control room fit-out bid has closed. Thank you to all vendors who submitted entries. Shortlisted vendors have been contacted directly.\n\nFor future opportunities, please monitor this page or contact business@hiqos.net.",
-    category: "Control Rooms",
-    deadline: "2026-11-10",
-    postedDate: "2026-09-30",
-    pdfUrl: "/bids/control-room-fit-out-phase-ii.pdf",
-    open: false,
   },
 ];
 

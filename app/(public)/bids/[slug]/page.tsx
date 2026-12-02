@@ -1,12 +1,16 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, Download, ExternalLink } from "lucide-react";
+import { ArrowLeft, CalendarDays, Download, ExternalLink, Send } from "lucide-react";
 import { bids, formatDate } from "@/lib/bids";
+
+import Link from "next/link";
+import type { Metadata } from "next";
+import { isSubmissionClosed } from "@/lib/bid-submission";
+import { notFound } from "next/navigation";
 
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return bids.map((bid) => ({ slug: bid.slug }));
@@ -68,6 +72,17 @@ export default async function BidDetailPage({ params }: Props) {
           {bid.fullDescription}
         </div>
 
+        {bid.otherInfo && (
+          <div className="mt-6">
+            <h2 className="text-xl font-bold text-white mb-4">
+              Please Note:
+            </h2>
+            <div className="bg-white/5 border border-white/10 rounded-lg p-6 font-bold text-gray-100 whitespace-pre-line leading-relaxed">
+              {bid.otherInfo}
+            </div>
+          </div>
+        )}
+
         <div className="mt-8">
           <h2 className="text-xl font-bold text-white mb-4">Bid Document</h2>
           <div className="bg-white/5 border border-white/10 rounded-lg p-4">
@@ -75,7 +90,7 @@ export default async function BidDetailPage({ params }: Props) {
               src={bid.pdfUrl}
               loading="lazy"
               title={`${bid.title} - bid document`}
-              className="w-full h-[600px] rounded-md bg-white"
+              className="w-full h-150 rounded-md bg-white"
             />
           </div>
           <div className="flex flex-wrap gap-3 mt-4">
@@ -98,16 +113,26 @@ export default async function BidDetailPage({ params }: Props) {
         </div>
 
         <div className="mt-12 text-center">
-          {bid.open ? (
-            <Link
-              href={`/bids?bid=${bid.slug}#apply`}
-              className="inline-block bg-[#e80500] hover:bg-[#c00400] text-white font-semibold px-8 py-3 rounded-lg transition-colors"
-            >
-              Apply for this Bid
-            </Link>
+          {!isSubmissionClosed(bid.open) ? (
+            <>
+              <Link
+                href={`/bids/${bid.slug}/submit`}
+                className="inline-flex items-center gap-2 bg-[#e80500] hover:bg-[#c00400] text-white font-semibold px-6 py-3 rounded-md transition-colors"
+              >
+                <Send size={18} /> Submit a Bid
+              </Link>
+              <p className="text-gray-200 text-sm mt-4 max-w-xl mx-auto leading-relaxed">
+                Complete the Appendix F Bid Submission Form and Declaration of No
+                Relationship online, your Technical and
+                Financial Proposals  before {" "}
+                {formatDate(bid.deadline)}, 2:00 pm.
+              </p>
+            </>
           ) : (
             <p className="text-gray-400">
-              Bidding for this opportunity is closed.
+              {bid.open
+                ? "The submission deadline for this opportunity has passed. Late proposals will not be considered."
+                : "Bidding for this opportunity is closed."}
             </p>
           )}
         </div>

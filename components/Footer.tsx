@@ -100,7 +100,7 @@ export default function Footer() {
             <p className="font-dm-sans">
               For general inquiries: <br />
               <a href="mailto:business@hiqos.net" className="text-blue-400 hover:text-blue-300">
-                business@hiqos.net
+                support@hiqos.net
               </a> <br />
                <a href="mailto:sales@hiqos.net" className="text-blue-400 hover:text-blue-300">
                 sales@hiqos.net

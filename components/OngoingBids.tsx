@@ -48,7 +48,7 @@ export default function OngoingBids() {
         </h2>
         <p className="text-gray-500 mt-3 max-w-2xl mx-auto">
           Explore our current invitations to bid. Open a bid to view or download
-          the full document and submit your proposal.
+          the full document.
         </p>
       </div>
 

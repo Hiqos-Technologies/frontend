@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
 import { CalendarDays, Download, ExternalLink } from "lucide-react";
-import BidForm from "@/components/bid-form";
 import { bids, formatDate } from "@/lib/bids";
 
 export const metadata: Metadata = {
   title: "Bids & Tenders | HIQOS",
   description:
-    "Explore ongoing bids and tenders at HIQOS. View or download bid documents and submit your proposal online.",
+    "Explore ongoing bids and tenders at HIQOS. View or download the full bid documents.",
 };
 
 export default function BidsPage() {
@@ -23,7 +21,7 @@ export default function BidsPage() {
         </h1>
         <p className="text-gray-300 text-center mb-10 max-w-2xl mx-auto">
           Browse our current invitations to bid. Open a bid to view or download
-          the full document, then submit your proposal below.
+          the full document.
         </p>
 
         {openBids.length === 0 ? (
@@ -115,26 +113,6 @@ export default function BidsPage() {
           </>
         )}
 
-        <section id="apply" className="mt-16 scroll-mt-28">
-          <h2 className="text-3xl font-bold text-white text-center pb-2">
-            Submit Your Bid
-          </h2>
-          <p className="text-gray-300 text-center mb-8 max-w-2xl mx-auto">
-            Fill in the form below to submit your bid. Fields marked optional
-            can be skipped.
-          </p>
-          <div className="max-w-2xl mx-auto">
-            <Suspense
-              fallback={
-                <div className="bg-[#f5f5f5] rounded-lg p-8 text-center text-gray-500">
-                  Loading form...
-                </div>
-              }
-            >
-              <BidForm />
-            </Suspense>
-          </div>
-        </section>
       </div>
     </div>
   );

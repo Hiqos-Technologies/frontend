@@ -48,6 +48,7 @@ export function FloatingLabelTextarea({
         }`}
       >
         {placeholder}
+        <span className="text-red-500"> *</span>
       </label>
       {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
     </div>
