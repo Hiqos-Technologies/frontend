@@ -23,7 +23,7 @@ export function SubmissionSuccess({ submissionId, rfpReference }: SubmissionSucc
       <div className="mt-6 text-left text-sm bg-white border border-green-200 rounded-md p-4 leading-relaxed">
         
         <p>
-         Thank you for your submission. 
+         Thank you for your submission. Deadline still remains on {" "} 
           <strong>{SUBMISSION_DEADLINE_LABEL}</strong>. 
         </p>
       </div>

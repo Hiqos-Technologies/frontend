@@ -268,7 +268,7 @@ export default function BidSubmissionForm({ slug, rfpReference }: BidSubmissionF
             hard copies of the other documents not part of the form must be dropped / included during 
             the pre bidding meeting at the Estate Office (P1-3 Alpine Drive, Pinnock Beach Estate,
             Jakande, Lekki, Lagos State) in their separate sealed envelopes. 
-            Company name should be state. Late
+            Company name should be stated. Late
             proposals will not be considered.
           </p>
         </div>
